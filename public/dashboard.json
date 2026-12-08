@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "title": "CNAPP Dashboard",
+  "subtitle": "A unified view of your cloud-native application protection posture.",
+  "categories": [
+    {
+      "id": "cspm",
+      "name": "CSPM Executive Dashboard",
+      "shortName": "CSPM",
+      "accent": "#4f6bf5",
+      "widgetIds": [
+        "cloud-accounts",
+        "cloud-risk"
+      ]
+    },
+    {
+      "id": "cwpp",
+      "name": "CWPP Dashboard",
+      "shortName": "CWPP",
+      "accent": "#7c5cff",
+      "widgetIds": [
+        "namespace-alerts",
+        "workload-alerts"
+      ]
+    },
+    {
+      "id": "registry",
+      "name": "Registry Scan",
+      "shortName": "Image",
+      "accent": "#0e9f9a",
+      "widgetIds": [
+        "image-risk",
+        "image-security"
+      ]
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket Dashboard",
+      "shortName": "Ticket",
+      "accent": "#d98416",
+      "widgetIds": [
+        "ticket-overview"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "cloud-accounts",
+      "category": "cspm",
+      "name": "Cloud Accounts",
+      "text": "2 of 4 cloud accounts are connected. Connect the remaining accounts to unlock complete posture coverage.",
+      "variant": "donut",
+      "chart": {
+        "centerValue": "2",
+        "centerLabel": "Total",
+        "segments": [
+          {
+            "label": "Connected",
+            "value": 2,
+            "color": "#4f6bf5"
+          },
+          {
+            "label": "Not Connected",
+            "value": 2,
+            "color": "#c7d2fe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cloud-risk",
+      "category": "cspm",
+      "name": "Cloud Account Risk Assessment",
+      "text": "Risk assessment is based on the latest 9,659 checks across all connected cloud accounts.",
+      "variant": "donut",
+      "chart": {
+        "centerValue": "9659",
+        "centerLabel": "Total",
+        "segments": [
+          {
+            "label": "Failed",
+            "value": 1685,
+            "color": "#e5484d"
+          },
+          {
+            "label": "Warning",
+            "value": 681,
+            "color": "#f0b429"
+          },
+          {
+            "label": "Not available",
+            "value": 36,
+            "color": "#cbd2e0"
+          },
+          {
+            "label": "Passed",
+            "value": 7253,
+            "color": "#1f9d6b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compliance-score",
+      "category": "cspm",
+      "name": "Compliance Score",
+      "text": "Average compliance across CIS, SOC 2 and ISO 27001 benchmarks for all connected accounts.",
+      "variant": "progress",
+      "chart": {
+        "value": 92,
+        "label": "Compliance score",
+        "note": "Target is 95% across all frameworks"
+      }
+    },
+    {
+      "id": "top-misconfigs",
+      "category": "cspm",
+      "name": "Top Misconfigurations",
+      "text": "Public storage buckets remain the most common misconfiguration this week, followed by overly permissive IAM roles and disabled logging.",
+      "variant": "text"
+    },
+    {
+      "id": "namespace-alerts",
+      "category": "cwpp",
+      "name": "Top 5 Namespace Specific Alerts",
+      "text": "Connect a Kubernetes cluster to surface the top five namespace alerts.",
+      "variant": "empty"
+    },
+    {
+      "id": "workload-alerts",
+      "category": "cwpp",
+      "name": "Workload Alerts",
+      "text": "No workload telemetry yet. Deploy the runtime sensor to begin monitoring live workloads.",
+      "variant": "empty"
+    },
+    {
+      "id": "runtime-protection",
+      "category": "cwpp",
+      "name": "Runtime Protection",
+      "text": "Blocked runtime events across protected workloads in the last 24 hours.",
+      "variant": "stat",
+      "chart": {
+        "value": "24",
+        "label": "Blocked events",
+        "delta": "+8%",
+        "deltaTone": "positive",
+        "note": "Compared with the previous 24 hours"
+      }
+    },
+    {
+      "id": "container-drift",
+      "category": "cwpp",
+      "name": "Container Drift",
+      "text": "Three containers are running images that differ from their approved deployment manifests.",
+      "variant": "text"
+    },
+    {
+      "id": "image-risk",
+      "category": "registry",
+      "name": "Image Risk Assessment",
+      "text": "147 vulnerabilities were found across the last 30 scanned images.",
+      "variant": "bars",
+      "chart": {
+        "stat": "147",
+        "statLabel": "Total Vulnerabilities",
+        "segments": [
+          {
+            "label": "Critical",
+            "value": 12,
+            "color": "#e5484d"
+          },
+          {
+            "label": "High",
+            "value": 48,
+            "color": "#f28c3b"
+          },
+          {
+            "label": "Medium",
+            "value": 87,
+            "color": "#f4c84a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "image-security",
+      "category": "registry",
+      "name": "Image Security Issues",
+      "text": "2 images currently have active security issues that require review.",
+      "variant": "bars",
+      "chart": {
+        "stat": "2",
+        "statLabel": "Total Images",
+        "segments": [
+          {
+            "label": "Critical",
+            "value": 0,
+            "color": "#e5484d"
+          },
+          {
+            "label": "High",
+            "value": 1,
+            "color": "#f28c3b"
+          },
+          {
+            "label": "Medium",
+            "value": 1,
+            "color": "#f4c84a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "registry-coverage",
+      "category": "registry",
+      "name": "Registry Coverage",
+      "text": "Share of container images in the registry that have been scanned in the last seven days.",
+      "variant": "progress",
+      "chart": {
+        "value": 78,
+        "label": "Images scanned",
+        "note": "186 of 238 images scanned this week"
+      }
+    },
+    {
+      "id": "stale-images",
+      "category": "registry",
+      "name": "Stale Images",
+      "text": "Twelve images have not been rebuilt in over 90 days and should be reviewed or retired.",
+      "variant": "text"
+    },
+    {
+      "id": "ticket-overview",
+      "category": "ticket",
+      "name": "Support Tickets Overview",
+      "text": "Open security support tickets across all cloud accounts, compared with last week.",
+      "variant": "stat",
+      "chart": {
+        "value": "18",
+        "label": "Open tickets",
+        "delta": "-12%",
+        "deltaTone": "positive",
+        "note": "Compared with last week"
+      }
+    },
+    {
+      "id": "sla-compliance",
+      "category": "ticket",
+      "name": "SLA Compliance",
+      "text": "Percentage of security tickets resolved inside their agreed service level window.",
+      "variant": "progress",
+      "chart": {
+        "value": 96,
+        "label": "Tickets within SLA",
+        "note": "Target is 95%"
+      }
+    },
+    {
+      "id": "ticket-backlog",
+      "category": "ticket",
+      "name": "SLA Breach Backlog",
+      "text": "Tickets that have breached their service level agreement and need immediate attention.",
+      "variant": "stat",
+      "chart": {
+        "value": "7",
+        "label": "Breached tickets",
+        "delta": "+3",
+        "deltaTone": "negative",
+        "note": "Since the start of the week"
+      }
+    }
+  ]
+}
